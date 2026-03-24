@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "TrustPilot Exporter",
+  "short_name": "TP Exporter",
+  "version": "1.1.0",
+  "description": "Exportez vos propres avis TrustPilot en CSV, Excel, JSON ou Markdown. Lecture passive, aucune requête automatique, aucune donnée envoyée.",
+
+  "permissions": [
+    "activeTab",
+    "clipboardWrite",
+    "notifications",
+    "storage"
+  ],
+
+  "host_permissions": [
+    "https://*.trustpilot.com/review/*"
+  ],
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://*.trustpilot.com/review/*"],
+      "js": ["lib/xlsx.min.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "icons": {
+    "16":  "icons/icon16.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "trustpilot-exporter@flintkit.dev",
+      "strict_min_version": "109.0"
+    }
+  }
+}

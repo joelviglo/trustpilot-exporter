@@ -1,0 +1,14 @@
+{
+  "name": "trustpilot-exporter",
+  "version": "1.1.0",
+  "description": "Browser extension to export your own TrustPilot reviews. Part of FlintKit.",
+  "author": "FlintKit (https://github.com/joelviglo)",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "setup": "bash setup.sh"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}
