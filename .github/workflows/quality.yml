@@ -1,0 +1,49 @@
+name: Quality
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate JavaScript syntax
+        run: |
+          node --check background.js
+          node --check content.js
+          node --check popup.js
+
+      - name: Validate extension manifest
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+
+          if (manifest.manifest_version !== 3) {
+            throw new Error('manifest_version must be 3');
+          }
+          if (!Array.isArray(manifest.permissions)) {
+            throw new Error('permissions must be an array');
+          }
+          if (!Array.isArray(manifest.content_scripts) || manifest.content_scripts.length === 0) {
+            throw new Error('content_scripts must contain at least one entry');
+          }
+          if (!manifest.background?.service_worker) {
+            throw new Error('background.service_worker is missing');
+          }
+
+          console.log('manifest.json is valid');
+          NODE
